@@ -19,7 +19,13 @@
   const control = document.getElementById('clear-lenses');
   const namespace = 'http://www.w3.org/2000/svg';
   let preference, pending, needsRestFrame = false;
-  try { preference = sessionStorage.getItem('mvb-lens-material'); } catch {}
+  // Both demo formats start with the material from the template. A real
+  // announcement has no preset and follows the OS until a visitor chooses.
+  const preset = root.dataset.glass;
+  try {
+    const saved = sessionStorage.getItem('mvb-lens-material');
+    if (saved === 'solid' || saved === 'clear') preference = saved;
+  } catch {}
   if (new URLSearchParams(location.search).get('view') === 'glass') preference = 'clear';
 
   function node(name, attrs, parent) {
@@ -173,7 +179,7 @@
 
   function applyMaterial() {
     reset();
-    root.dataset.glass = forced.matches ? 'solid' : preference || (transparency.matches ? 'solid' : 'clear');
+    root.dataset.glass = forced.matches ? 'solid' : preference || preset || (transparency.matches ? 'solid' : 'clear');
     control.checked = root.dataset.glass === 'clear';
     control.disabled = forced.matches;
     document.dispatchEvent(new Event('mvb:material'));

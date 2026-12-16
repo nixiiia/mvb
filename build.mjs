@@ -1,10 +1,12 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const event = JSON.parse(await readFile(resolve(root, 'content.json'), 'utf8'));
 const template = await readFile(resolve(root, 'src/page.html'), 'utf8');
+const glassScript = await readFile(resolve(root,'glass.js'),'utf8');
 function requireText(value, key) {
   if (typeof value !== 'string' || !value.trim()) throw new Error('Заполните поле ' + key);
 }
@@ -66,6 +68,8 @@ Object.assign(vars, {
   telegram:url(event.telegram), albumUrl:url(event.albumUrl),
   archiveWidth:event.photos[0].width, archiveHeight:event.photos[0].height, archivePhoto:asset(event.photos[0].src), archiveAlt:escape(event.photos[0].alt), archiveCaption:escape(event.photos[0].caption),
   demo:event.demo?'<span class="demo-note">Демонстрационный выпуск</span>':'',
+  demoGlass:event.demo?' data-glass="clear"':'',
+  glassVersion:createHash('sha256').update(glassScript.replace(/\r\n/g,'\n')).digest('hex').slice(0,10),
   route:url('https://yandex.ru/maps/?rtext=~'+event.lat+','+event.lon+'&rtt=pd'),
   map:url('https://yandex.ru/map-widget/v1/?ll='+event.lon+'%2C'+event.lat+'&z=16&pt='+event.lon+'%2C'+event.lat+'%2Cpm2grm'),
   program:event.program.map(([type,title,desc],i)=>accordion(title,desc,'program-'+i,'program',type==='book','<span class="order" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+icon(programIcons.has(type)?type:'book'))).join('\n'),
