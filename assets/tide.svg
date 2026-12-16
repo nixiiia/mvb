@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 370" width="1440" height="370" fill="none">
+ <defs>
+   <linearGradient id="pearl">
+    <stop stop-color="#668eff" stop-opacity=".25"/>
+    <stop offset=".16" stop-color="#c9deff" stop-opacity=".84"/>
+    <stop offset=".32" stop-color="#776bea" stop-opacity=".48"/>
+    <stop offset=".54" stop-color="#a7baff" stop-opacity=".97"/>
+    <stop offset=".69" stop-color="#e9c5ff" stop-opacity=".57"/>
+    <stop offset=".85" stop-color="#92adff" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#838fff" stop-opacity="0"/>
+   </linearGradient>
+   <filter id="fog" x="-15%" y="-100%" width="130%" height="300%"><feGaussianBlur stdDeviation="24"/></filter>
+   <filter id="glow" x="-12%" y="-30%" width="124%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+   <path id="s" d="M-20 120 C 160 410 330 372 539 244 S 811 127 1040 239 S 1350 352 1470 64"/>
+   <path id="e" d="M-40 216 C 155 326 360 380 543 244 C 798 57 752 147 1087 230 S 1260 205 1460 80"/>
+ </defs>
+ <g stroke="url(#pearl)">
+  <use href="#s" filter="url(#fog)" opacity=".48" stroke-width="46"/>
+  <use href="#s" filter="url(#glow)" opacity=".42" stroke-width="11"/>
+  <use href="#e" filter="url(#glow)" opacity=".42" stroke-width="9"/>
+  <use href="#s" stroke-width="2.8"/>
+  <use href="#s" y="5" opacity=".72"/>
+  <use href="#s" y="9" opacity=".42"/>
+  <use href="#e" stroke-width="1.3"/>
+  <path d="M-10 299Q 134 385 465 270 S 747 71 1010 189 S 1272 236 1460 140" opacity=".65"/>
+ </g>
+</svg>

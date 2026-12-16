@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru" data-direction="hall">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03040d">
+  <meta name="description" content="{{theme}} {{accent}}. {{summary}} Молодёжное воскресное богослужение МЦХ.">
+  <title>{{theme}} {{accent}} · Молодёжь МЦХ</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="preload" href="assets/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="album-glass.css">
+  <script defer src="glass-profile.js"></script>
+  <script defer src="glass.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="album-glass.js"></script>
+  <link rel="preload" href="assets/Cormorant-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="together.css">
+  <script defer src="together.js"></script>
+  <link rel="stylesheet" href="flow.css">
+  <script defer src="flow.js"></script>
+</head>
+<body id="home" data-metrika="{{metrikaId}}">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="symbol-star" viewBox="0 0 42 42"><path fill="currentColor" d="M19 0h4v11c0 5 3 8 8 8h11v4H31c-5 0-8 3-8 8v11h-4V31c0-5-3-8-8-8H0v-4h11c5 0 8-3 8-8Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m7 7 6 6m16 16 6 6M7 35l6-6m16-16 6-6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-3M12 15V2m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4h.2m4.2 0h.2m4.2 0h.2m-9 3.5h.2m4.2 0h.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="m21 3-3.3 17-6.2-4.8-3.5 3 .5-5.1L18 6.1l-11.7 6L2 10.5 21 3Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 9.3c0 5.3-7.5 11.9-7.5 11.9S4.5 14.6 4.5 9.3a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12"/><ellipse cx="5.3" cy="18.4" rx="2.7" ry="2"/><ellipse cx="17.3" cy="16.4" rx="2.7" ry="2"/></symbol>
+  <symbol id="i-prayer" viewBox="0 0 24 24"><path d="m2 17 4-3 3-9 2-1v9l-3 5-3 3m17-4-4-3-3-9-2-1v9l3 5 3 3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v14"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 3h14c0 6-1.6 10-7 11C6.6 13 5 9 5 3Zm7 11v6m-5 1h10"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.4" r="3.2"/><path d="M2 20c0-7.7 14-7.7 14 0m-.2-16c5-.3 6.1 6.5 1.2 7.5M18 15c2.5.6 4 2.2 4 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="masthead">
+  <div class="head-inner wrap">
+    <div class="home-group"><a class="identity" href="#home" aria-label="МВБ · Молодёжь Московской церкви Христа"><svg viewBox="0 0 42 42" aria-hidden="true"><use href="#symbol-star"/></svg><b>МВБ</b></a>
+      <a class="fixed-channel sheen" hidden href="{{telegram}}" data-goal="telegram" aria-label="Анонсы встреч в молодёжном Telegram-канале"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg><span>Анонсы</span></a></div>
+    <nav class="desktop-nav sheen" aria-label="Разделы встречи">
+      <a href="#home" aria-current="location">Главная</a><a href="#album">Фото</a><a href="#about">О встрече</a><a href="#program">Программа</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="utilities"><a href="#place" class="where">Как добраться <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <details class="site-menu" id="site-menu">
+      <summary class="sheen" aria-label="Меню сайта"><svg class="icon menu-lines" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon menu-cross" aria-hidden="true"><use href="#i-close"/></svg></summary>
+      <nav class="menu-panel" aria-label="Меню МЦХ">
+        <div class="mobile-section-links"><a href="#home" aria-current="location">Главная</a><a href="#album">Фотографии</a><a href="#about">О встрече</a><a href="#program">Программа</a><a href="#faq">Вопросы</a><a href="#place">Как добраться</a></div>
+        <details class="church-links"><summary>Московская церковь Христа<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></summary>
+          <div><a href="https://mcoc.ru/">Сайт церкви</a><a href="https://mcoc.ru/about">О церкви</a><a href="https://mcoc.ru/places">Места собраний</a><a href="https://mcoc.ru/event">События</a><a href="https://mcoc.ru/blog">Блог</a><a href="https://mcoc.ru/donation">Пожертвования</a></div>
+        <div class="menu-social"><a href="https://t.me/mcoc_online">Telegram МЦХ</a><a href="https://vk.com/mcoc_online">ВКонтакте</a></div>
+        </details>
+        <div class="appearance" hidden><label><span>Прозрачное стекло</span><input type="checkbox" id="clear-lenses"></label>
+          <div class="density" hidden>
+            <label for="tint">Плотность стекла <output for="tint" id="tint-value"></output></label>
+            <input type="range" id="tint" min="0" max="100" step="1" value="32">
+          </div>
+        </div>
+      </nav>
+    </details></div>
+  </div>
+</header>
+<main id="main">
+  <section class="poster wrap" aria-labelledby="event-title">
+    <div class="poster-sheet">
+      <div class="poster-scene" aria-hidden="true">
+        <img class="scene-art" src="assets/mind.png" alt="" width="1672" height="941" fetchpriority="high">
+        <div class="scene-scrim"></div>
+        <img class="tide" src="assets/tide.svg" alt="" width="1440" height="370">
+        <img class="ribbon" src="assets/ribbon.svg" alt="" width="390" height="540">
+      </div>
+      <div class="poster-intro">
+        <p class="poster-kicker">Молодёжное воскресное богослужение</p>
+        <h1 id="event-title"><span>{{heroTheme}}</span> <em>{{accent}}</em></h1>
+        <p class="poster-summary">{{summary}}</p>
+        <div class="poster-person"><small>Спикер</small><strong>{{speaker}}</strong></div>
+      </div>
+      <div class="poster-dock sheen">
+        <svg class="dock-optics" aria-hidden="true" focusable="false"></svg>
+        <div class="dock-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><small>{{weekday}} · МСК</small><time datetime="{{datetime}}">{{dateLabel}} · {{time}}</time></div></div>
+        <a class="dock-place" href="#place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><small>{{city}}</small><strong>{{street}}</strong></div></a>
+        <a class="poster-cta action sheen" href="{{telegram}}" data-goal="telegram"><svg class="action-optics" aria-hidden="true" focusable="false"></svg><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg><span>Анонсы в Telegram</span><svg class="icon diagonal" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="poster-demo">{{admission}}{{demo}}</div>
+    </div>
+  </section>
+  <section class="album" id="album" aria-label="{{albumTitle}}. Фотографии">
+    <div class="reel">
+      <div class="photos">{{photos}}</div>
+      <div class="reel-layer wrap">
+        <div class="reel-text">
+          <a class="archive" href="{{albumUrl}}" target="_blank" rel="noopener noreferrer">Из архива · {{albumDate}} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h2 class="frame-name" aria-live="polite" aria-atomic="true">{{archiveCaption}}</h2>
+        </div>
+        <div class="scene-controls sheen" hidden>
+          <button type="button" class="step-back sheen" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <div class="reel-meter" aria-hidden="true"></div>
+          <button type="button" class="step-forward sheen" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about wrap section-space" id="about" aria-labelledby="about-title">
+    <div class="talk"><p class="eyebrow">О встрече</p><h2 id="about-title">{{topicHeading}}</h2>
+    <div class="reading"><p class="lead">{{topic}}</p><p>МВБ — молодёжное воскресное богослужение Московской церкви Христа. Мы поём, молимся и читаем Библию. После встречи остаёмся поговорить.</p></div></div>
+    <figure class="speaker"><img src="{{portrait}}" alt="{{speaker}}" width="470" height="296" loading="lazy"><figcaption class="sheen"><strong>{{speaker}}</strong><span>{{role}}</span></figcaption></figure>
+  </section>
+  <section class="program" id="program" aria-labelledby="program-title">
+    <div class="wrap section-space split">
+      <div class="section-head"><p class="eyebrow">Программа</p><h2 id="program-title">Как проходит <em>встреча</em></h2>
+        <div class="sound" aria-hidden="true">
+          <svg viewBox="0 0 520 196" fill="none" class="waves">
+            <defs><linearGradient id="pulse"><stop stop-color="#949eff" stop-opacity="0"/><stop offset=".26" stop-color="#7691ff"/><stop offset=".49" stop-color="#fff5ff"/><stop offset=".75" stop-color="#c6bcff"/><stop offset="1" stop-color="#7873ff" stop-opacity="0"/></linearGradient></defs>
+            <g id="voice" stroke="url(#pulse)">{{waves}}</g>
+          </svg>
+          <div class="note-glass sheen"><svg class="wave-optics" aria-hidden="true"></svg><svg class="icon"><use href="#i-book"/></svg></div>
+        </div></div>
+      <div class="folds program-folds">{{program}}</div>
+    </div>
+  </section>
+  <section class="faq wrap section-space split" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Если ты <em>впервые</em></h2></div>
+    <div class="folds">{{faq}}</div>
+  </section>
+  <section class="place" id="place" aria-labelledby="place-title">
+    <div class="wrap section-space place-inner">
+      <div class="section-head"><p class="eyebrow">{{city}}</p><h2 id="place-title">Как нас <em>найти</em></h2><address>{{city}},<br>{{street}}</address><p>{{arrival}}</p><a class="action dark-action sheen" href="{{route}}" target="_blank" rel="noopener noreferrer" data-goal="route"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Построить маршрут</a></div>
+      <div class="map-frame">
+        <div class="map-card"><span class="glass-pin sheen"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><strong>{{street}}</strong>
+        <button class="show-map sheen" type="button" aria-expanded="false" aria-controls="yandex-map" hidden>Показать Яндекс Карты</button></div>
+        <a class="map-link" href="{{route}}" target="_blank" rel="noopener noreferrer" data-goal="route"><svg class="icon"><use href="#i-pin"/></svg>В Яндекс Картах ↗</a>
+        <iframe id="yandex-map" title="Яндекс Карты — {{city}}, {{street}}" data-src="{{map}}" hidden allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    </div>
+  </section>
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="wrap">
+      <svg viewBox="0 0 42 42" class="star" aria-hidden="true"><use href="#symbol-star"/></svg>
+      <h2 id="welcome-title">До встречи <em>на МВБ</em></h2>
+      <p>Приходи один или с друзьями.<br>После встречи можно остаться и пообщаться.</p>
+      <div class="invitation">
+        <a class="action sheen" href="{{telegram}}" data-goal="telegram"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>Анонсы в Telegram</a>
+        <button class="action sheen share" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Позвать друга</button>
+      </div>
+      <div class="share-status" role="status"></div>
+      <div class="manual-copy" hidden><label for="invitation">Скопируй приглашение</label><textarea id="invitation" readonly rows="5"></textarea></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="https://mcoc.ru/"><img src="assets/mcoc.svg" width="119" height="32" alt="Московская церковь Христа"></a>
+    <p class="legal">Религиозная организация евангельских христиан<br>«Московская церковь Христа»<span>ОГРН 1027700504556 · ИНН 7726081027</span></p>
+    <div class="footer-links"><a href="{{telegram}}" data-goal="telegram">Канал молодёжи</a><a href="https://vk.com/mcoc_online">ВКонтакте</a></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-bar"><span class="image-count sr-only" aria-live="polite"></span><button class="circle-control viewer-close sheen" type="button" aria-label="Закрыть фотографию"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <figure><div class="album-stage"><img class="viewer-image" alt=""><div class="album-picker" role="group" aria-label="Выбрать фотографию"></div></div><figcaption id="lightbox-caption"></figcaption></figure>
+</dialog>
+</body>
+</html>
+

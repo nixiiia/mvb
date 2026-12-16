@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="540" viewBox="0 0 390 540">
+ <defs>
+  <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#5c77ec" stop-opacity="0"/>
+   <stop offset=".23" stop-color="#6f88e7" stop-opacity=".16"/>
+   <stop offset=".54" stop-color="#7d96ff" stop-opacity=".79"/>
+   <stop offset=".68" stop-color="#f6d9ff"/>
+   <stop offset=".74" stop-color="#889fff"/>
+   <stop offset=".89" stop-color="#9499ff" stop-opacity=".68"/>
+   <stop offset=".954" stop-color="#857bfc" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="bloom" x="-80%" y="-35%" width="260%" height="170%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="blur" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="arc" d="M224 0 C120 116 406 90 347 236 S226 377 298 411 S356 454 48 555"/>
+  <path id="wave" d="M218 0 C154 96 441 130 334 240 C177 394 470 365 322 459 Q275 488 56 555"/>
+ </defs>
+ <g fill="none" stroke="url(#light)">
+  <use href="#arc" stroke-width="65" filter="url(#bloom)" opacity=".57"/>
+  <use href="#wave" stroke-width="26" filter="url(#blur)" opacity=".34"/>
+  <use href="#wave" stroke-width="2.5" opacity=".62"/>
+  <use href="#arc" stroke-width="11" filter="url(#blur)"/>
+  <use href="#arc" stroke-width="2.5"/>
+  <use href="#arc" transform="translate(11 1)" opacity=".75"/>
+  <use href="#arc" transform="translate(22 -4)" opacity=".42"/>
+  <use href="#arc" transform="translate(34 -15)" stroke-width="3" opacity=".26"/>
+  <path d="M151 0 C56 180 428 99 370 223 C334 301 260 323 352 376 S277 515 139 550" opacity=".48"/>
+ </g>
+</svg>

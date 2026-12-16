@@ -1,0 +1,136 @@
+/* The navigation sits on the displayed image, including when it is letterboxed. */
+.album-stage {
+  --album-ink: #181919;
+  --album-paper: #fafaf6;
+  --album-track-fill: rgb(21 22 22 / .72);
+  --album-track-border: rgb(255 255 255 / .34);
+  --album-lens-rim: rgb(255 255 255 / .39);
+  --album-page-height: 46px;
+  --album-page-width: 68px;
+  --album-gutter: 4px;
+  --album-lens-inset: 14px;
+  position: relative;
+  isolation: isolate;
+}
+.album-stage > .viewer-image { display: block; object-fit: contain; object-position: 50% 50%; }
+.album-picker {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: var(--album-lens-bottom, var(--album-lens-inset));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(calc(100% - 16px), var(--album-photo-width, 100%));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--album-track-border);
+  border-radius: 999px;
+  background: var(--album-track-fill);
+  box-shadow: 0 4px 13px rgb(0 0 0 / .26);
+  -webkit-tap-highlight-color: transparent;
+}
+.album-picker::-webkit-scrollbar { display: none; }
+.album-picker:empty, .album-picker[hidden] { display: none; }
+.album-track {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  width: max-content;
+  padding: var(--album-gutter);
+}
+.album-choice {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--album-page-width);
+  width: var(--album-page-width);
+  min-height: var(--album-page-height);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  color: white;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.album-page-number {
+  display: grid;
+  place-items: center;
+  min-width: 31px;
+  height: 25px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 620;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+.album-choice[aria-pressed="true"] .album-page-number {
+  color: var(--album-ink);
+  background: var(--album-paper);
+}
+.album-choice:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.album-choice:active .album-page-number { outline: 1px solid currentColor; outline-offset: 2px; }
+@media (hover:hover) and (pointer:fine) {
+  .album-choice:hover .album-page-number { box-shadow: 0 0 0 1px currentColor; }
+}
+.album-lens {
+  position: absolute;
+  top: var(--album-gutter);
+  left: 0;
+  z-index: 0;
+  width: var(--album-page-width);
+  height: var(--album-page-height);
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+  background: rgb(232 233 230 / .25);
+  box-shadow: 0 2px 5px #0006;
+}
+.album-lens svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.album-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--album-lens-rim);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 39% 10% at var(--highlight, 34%) 0%, #ffffffc9, transparent),
+    radial-gradient(ellipse 38% 8% at 75% 100%, #ffffffbf, transparent);
+  box-shadow: inset 0 1px 1px #ffffff9c, inset 0 -2px 3px #0007;
+}
+html[data-glass="solid"] .album-lens::after { background: none; box-shadow: none; }
+@media (max-width: 440px) {
+  .album-stage { --album-page-width: 58px; --album-lens-inset: 8px; }
+}
+html[data-glass="solid"] .album-picker { background: var(--album-ink); }
+html[data-glass="solid"] .album-lens { background: #60615f; }
+html[data-glass="solid"] .album-lens svg { display: none; }
+@media (forced-colors: active) {
+  .album-picker { background: Canvas; border-color: CanvasText; }
+  .album-lens { display: none; }
+  .album-choice { color: ButtonText; }
+  .album-choice[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+  .album-choice[aria-pressed="true"] .album-page-number { color: HighlightText; background: Highlight; }
+  .album-choice:focus-visible { outline: 2px dashed ButtonText; }
+}
