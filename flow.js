@@ -150,7 +150,7 @@
   },{passive:true});
 
   // Reflections follow the input. Interpolate on the compositor where possible.
-  const surfaces = '.sheen,.zoom,.menu-panel,.fold,.show-map,.lightbox';
+  const surfaces = '.sheen,.zoom,.menu-panel,.fold,.lightbox';
   let pointerHost, pressHost, lightFrame, lastX, lastY;
   function illuminate() {
     lightFrame = 0;

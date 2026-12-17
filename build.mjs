@@ -14,6 +14,7 @@ for (const key of ['theme','accent','summary','topicHeading','topic','speaker','
   requireText(event[key], key);
 }
 if (typeof event.demo !== 'boolean') throw new Error('demo должно быть true или false');
+if (event.metro != null && typeof event.metro !== 'string') throw new Error('Укажите станцию метро текстом');
 for (const key of ['program','photos','faq']) {
   if (!Array.isArray(event[key]) || !event[key].length) throw new Error('Заполните раздел ' + key);
 }
@@ -63,6 +64,7 @@ Object.assign(vars, {
   }).join(''),
   heroTheme:escape(event.theme.replace(/\s+([—–])$/u, '\u00a0$1')),
   admission:event.admission ? '<span class="entry-note">'+escape(event.admission)+'</span>' : '',
+  metroStop:event.metro?.trim() ? '<div class="stop"><span class="stop-symbol" aria-hidden="true">М</span><div><span>Ближайшее метро</span><strong>'+escape(event.metro.trim())+'</strong></div></div>' : '',
   dateLabel:escape(date({day:'numeric',month:'long'})), weekday:escape(date({weekday:'long'})),
   time:escape(date({hour:'2-digit',minute:'2-digit',hourCycle:'h23'})), portrait:asset(event.portrait),
   telegram:url(event.telegram), albumUrl:url(event.albumUrl),

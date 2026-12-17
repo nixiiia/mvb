@@ -67,10 +67,11 @@
     } else {
       map.hidden = true;
       map.removeAttribute('src');
-      mapButton.textContent = 'Показать Яндекс Карты';
+      mapButton.textContent = 'Показать карту';
     }
     mapButton.setAttribute('aria-expanded', String(!map.hidden));
     map.parentElement.classList.toggle('is-loaded', !map.hidden);
+    if (!map.hidden) map.parentElement.scrollIntoView({block:'nearest',behavior:'auto'});
   });
 
   const menu = document.getElementById('site-menu');

@@ -195,7 +195,7 @@
     const where = [...document.querySelectorAll('.dock-place small,.dock-place strong')].map(n => n.textContent).join(', ');
     const demo = !!document.querySelector('.demo-note');
     const url = location.protocol === 'https:' && !demo ? location.origin + location.pathname :
-      document.querySelector('.poster-cta').href;
+      document.querySelector('.poster-channel').href;
     const text = [(demo ? 'Демонстрационный пример. Дата и место условные.\n' : '') +
       'Пойдём вместе на молодёжное богослужение МЦХ?', '«'+topic+'»', when+' МСК',where,url].join('\n');
     if (navigator.share) {

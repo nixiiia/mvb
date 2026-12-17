@@ -49,7 +49,7 @@
     <nav class="desktop-nav sheen" aria-label="Разделы встречи">
       <a href="#home" aria-current="location">Главная</a><a href="#album">Фото</a><a href="#about">О встрече</a><a href="#program">Программа</a><a href="#faq">Вопросы</a>
     </nav>
-    <div class="utilities"><a href="#place" class="where">Как добраться <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <div class="utilities"><a href="#place" class="where">Адрес <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></a>
     <details class="site-menu" id="site-menu">
       <summary class="sheen" aria-label="Меню сайта"><svg class="icon menu-lines" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon menu-cross" aria-hidden="true"><use href="#i-close"/></svg></summary>
       <nav class="menu-panel" aria-label="Меню МЦХ">
@@ -85,11 +85,11 @@
       </div>
       <div class="poster-dock sheen">
         <svg class="dock-optics" aria-hidden="true" focusable="false"></svg>
-        <div class="dock-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><small>воскресенье · МСК</small><time datetime="2026-11-22T12:00:00+03:00">22 ноября · 12:00</time></div></div>
+      <div class="dock-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><small>воскресенье · МСК</small><time datetime="2026-11-22T12:00:00+03:00">22 ноября · 12:00</time></div><span class="entry-note">Вход свободный</span></div>
         <a class="dock-place" href="#place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Москва</small><strong>проспект Вернадского, 41с1</strong></div></a>
-        <a class="poster-cta action sheen" href="https://t.me/mcoc_youth" data-goal="telegram"><svg class="action-optics" aria-hidden="true" focusable="false"></svg><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg><span>Анонсы в Telegram</span><svg class="icon diagonal" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="poster-cta action sheen" href="#place"><svg class="action-optics" aria-hidden="true" focusable="false"></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10.4 22 2l-8.4 20-2.8-8.8Z"/></svg><span>Как добраться</span><svg class="icon diagonal" aria-hidden="true"><use href="#i-next"/></svg></a>
       </div>
-      <div class="poster-demo"><span class="entry-note">Вход свободный</span><span class="demo-note">Демонстрационный выпуск</span></div>
+    <div class="poster-demo"><a class="poster-channel" href="https://t.me/mcoc_youth" data-goal="telegram"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>Анонсы в Telegram</a><span class="demo-note">Демонстрационный выпуск</span></div>
     </div>
   </section>
   <section class="album" id="album" aria-label="Молодёжное богослужение. Фотографии">
@@ -117,7 +117,7 @@
   </section>
   <section class="program" id="program" aria-labelledby="program-title">
     <div class="wrap section-space split">
-      <div class="section-head"><p class="eyebrow">Программа</p><h2 id="program-title">Как проходит <em>встреча</em></h2>
+      <div class="section-head"><p class="eyebrow">Программа</p><h2 id="program-title">Как проходит встреча</h2>
         <div class="sound" aria-hidden="true">
           <svg viewBox="0 0 520 196" fill="none" class="waves">
             <defs><linearGradient id="pulse"><stop stop-color="#949eff" stop-opacity="0"/><stop offset=".26" stop-color="#7691ff"/><stop offset=".49" stop-color="#fff5ff"/><stop offset=".75" stop-color="#c6bcff"/><stop offset="1" stop-color="#7873ff" stop-opacity="0"/></linearGradient></defs>
@@ -133,7 +133,7 @@
     </div>
   </section>
   <section class="faq wrap section-space split" id="faq" aria-labelledby="faq-title">
-    <div class="section-head"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Если ты <em>впервые</em></h2></div>
+    <div class="section-head"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Если ты впервые</h2></div>
     <div class="folds"><details class="fold" name="faq" open><summary><span>Можно прийти в первый раз?</span><span class="plus" aria-hidden="true"></span></summary><div class="fold-body" id="answer-0"><p>Да. Можно прийти одному или с другом. Если захочешь познакомиться или задать вопрос, останься пообщаться после собрания.</p></div></details>
 <details class="fold" name="faq"><summary><span>Сколько стоит вход?</span><span class="plus" aria-hidden="true"></span></summary><div class="fold-body" id="answer-1"><p>Вход свободный. Покупать билет на богослужение не нужно.</p></div></details>
 <details class="fold" name="faq"><summary><span>Как одеться?</span><span class="plus" aria-hidden="true"></span></summary><div class="fold-body" id="answer-2"><p>Выбирай обычную одежду, в которой тебе будет удобно провести встречу. Специальная одежда для первого визита не нужна.</p></div></details>
@@ -142,12 +142,22 @@
   </section>
   <section class="place" id="place" aria-labelledby="place-title">
     <div class="wrap section-space place-inner">
-      <div class="section-head"><p class="eyebrow">Москва</p><h2 id="place-title">Как нас <em>найти</em></h2><address>Москва,<br>проспект Вернадского, 41с1</address><p>Ближайшее метро — «Проспект Вернадского». Подробности о входе уточняй в молодёжном канале перед встречей.</p><a class="action dark-action sheen" href="https://yandex.ru/maps/?rtext=~55.673204,37.503307&amp;rtt=pd" target="_blank" rel="noopener noreferrer" data-goal="route"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Построить маршрут</a></div>
-      <div class="map-frame">
-        <div class="map-card"><span class="glass-pin sheen"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><strong>проспект Вернадского, 41с1</strong>
-        <button class="show-map sheen" type="button" aria-expanded="false" aria-controls="yandex-map" hidden>Показать Яндекс Карты</button></div>
-        <a class="map-link" href="https://yandex.ru/maps/?rtext=~55.673204,37.503307&amp;rtt=pd" target="_blank" rel="noopener noreferrer" data-goal="route"><svg class="icon"><use href="#i-pin"/></svg>В Яндекс Картах ↗</a>
-        <iframe id="yandex-map" title="Яндекс Карты — Москва, проспект Вернадского, 41с1" data-src="https://yandex.ru/map-widget/v1/?ll=37.503307%2C55.673204&amp;z=16&amp;pt=37.503307%2C55.673204%2Cpm2grm" hidden allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="section-head">
+        <p class="eyebrow">Москва</p><h2 id="place-title">Как нас найти</h2>
+        <p>Перед выходом загляни в молодёжный канал и уточни, где вход в зал.</p>
+        <a class="venue-channel" href="https://t.me/mcoc_youth" data-goal="telegram">Молодёжный канал<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="directions">
+        <div class="itinerary">
+          <div class="stop"><span class="stop-symbol" aria-hidden="true">М</span><div><span>Ближайшее метро</span><strong>Проспект Вернадского</strong></div></div>
+          <div class="stop"><span class="stop-symbol" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span><div><span>Место встречи</span><address>проспект Вернадского, 41с1</address></div></div>
+        </div>
+        <div class="directions-actions">
+          <a class="action dark-action sheen" href="https://yandex.ru/maps/?rtext=~55.673204,37.503307&amp;rtt=pd" target="_blank" rel="noopener noreferrer" data-goal="route">Построить маршрут<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="show-map" type="button" aria-expanded="false" aria-controls="yandex-map" hidden>Показать карту</button>
+        </div>
+      </div>
+      <div class="map-frame"><iframe id="yandex-map" title="Яндекс Карты — Москва, проспект Вернадского, 41с1" data-src="https://yandex.ru/map-widget/v1/?ll=37.503307%2C55.673204&amp;z=16&amp;pt=37.503307%2C55.673204%2Cpm2grm" hidden allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </div>
   </section>
   <section class="welcome" aria-labelledby="welcome-title">
