@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru" data-mode="presence" data-material="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121315">
+<title>Московская церковь Христа · МВБ · {{theme}} {{accent}}</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="presence.css">
+</head>
+<body>
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs id="filters"></defs>
+ <symbol id="star" viewBox="0 0 42 42"><path fill="currentColor" stroke="none" d="M19 0h4v11c0 5 3 8 8 8h11v4H31c-5 0-8 3-8 8v11h-4V31c0-5-3-8-8-8H0v-4h11c5 0 8-3 8-8Z"/><path stroke-width="1.6" d="m7 7 6 6m16 16 6 6M7 35l6-6m16-16 6-6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+ <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.82 3.36 3.27 10.1c-2.05.82-2 1.93-.41 2.42l4.5 1.4 10.25-6.47c.49-.31.94-.14.57.2l-8.31 7.58-.31 4.44c.45 0 .65-.17.9-.42l2.2-2.14 4.56 3.36c.84.47 1.44.23 1.65-.78l3.01-14.3c.32-1.39-.31-2.33-1.06-2.03Z"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6 6h12v12"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+ <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="m7.7 10.5 7.6-4.1M7.7 13.5l7.6 4.1"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 15.5A3 3 0 0 1 3 13V6a3 3 0 0 1 3-3h7a3 3 0 0 1 2.5 1.5"/></symbol>
+</svg>
+<header class="topbar">
+ <div class="identity">
+  <a class="church" href="https://mcoc.ru/" target="_blank" rel="noopener noreferrer"><img src="assets/mcoc.svg" alt="Московская церковь Христа" width="119" height="32"></a>
+  [icon:cross]<a class="brand" href="#home" aria-label="МВБ, на главную">[icon:star]МВБ</a>
+ </div>
+ <nav class="primary" aria-label="Разделы встречи"><a href="#about">О встрече</a><a href="#program">Программа</a><a href="#faq">Я впервые</a><a href="#place">Как добраться</a></nav>
+ <div class="tools">
+  <a href="{{telegram}}" target="_blank" rel="noopener noreferrer" class="glass tg" aria-label="Анонсы в Telegram">[icon:tg]<span>Telegram</span></a>
+  <button class="glass burger" aria-label="Открыть меню МВБ и МЦХ" data-open="menu-panel">[icon:menu]</button>
+ </div>
+</header>
+<main>
+<section class="cover" id="home" aria-labelledby="title">
+ <div class="frames"><img id="lead-photo" src="assets/presence.png" alt="Участники молодёжного богослужения, иллюстрация ИИ" fetchpriority="high"></div>
+ <div class="headline">
+  <p class="eyebrow">Молодёжное воскресное богослужение</p>
+  <h1 id="title">{{firstLine}}<br>— {{accent}}</h1>
+  <p class="speaker-line">Проповедь <a href="#about">{{speakerGenitive}}</a></p>
+ </div>
+ <div class="dock glass">
+   <time class="fact" datetime="{{datetime}}">[icon:date]<span><small>{{dayName}} · МСК</small><strong>{{dateLabel}} · {{time}}</strong></span></time>
+   <a class="fact" href="#place">[icon:pin]<span><small>{{city}}</small><strong><span class="long-address">{{street}}</span><span class="short-address">{{shortStreet}}</span></strong></span></a>
+   <div class="actions">
+    <button class="share" data-open="invite" aria-label="Позвать друга">[icon:share]<span>Позвать друга</span></button>
+    <button class="glass cta" data-open="come">Хочу прийти [icon:up]</button>
+   </div>
+ </div>
+ <div class="cover-footer">
+  <span>Вход свободный</span>
+  <a href="#about" class="down" aria-label="К разделу о встрече">[icon:down]</a>
+  <button class="demo" data-open="info-panel">[icon:info]Демоверсия</button>
+ </div>
+</section>
+<section class="section about paper" id="about">
+ <div>
+  <p class="eyebrow">О встрече</p>
+  <h2>{{topicHeading}}</h2>
+  <p class="lead">{{topic}}</p>
+  <p>МВБ — молодёжное воскресное богослужение Московской церкви Христа. Мы поём, молимся и читаем Библию. После встречи остаёмся поговорить.</p>
+ </div>
+ <figure><img src="{{portrait}}" alt="{{speaker}} с микрофоном" loading="lazy"><figcaption class="glass"><strong>{{speaker}}</strong>{{role}}</figcaption></figure>
+</section>
+<section class="section program" id="program">
+ <div><p class="eyebrow">Программа</p><h2>Как проходит встреча</h2><div class="steps">{{steps}}</div></div>
+ <div class="segment" aria-live="polite">
+  <img src="assets/guitar.jpg" alt="" loading="lazy">
+  <svg class="cup" hidden viewBox="0 0 230 155" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3" aria-hidden="true"><path d="M78 40h74c0 70-74 70-74 0zm0 0q37 7 74 0m-37 53v35m-29 7q29-15 58 0H86m29-111V5m-20 20L89 8m-14 20L62 14m-1 26L38 26m21 32-29-5m28 24-21 3m23 12-17 9m27 6-16 14M135 26l7-17m12 20 13-15m2 27 23-16m-21 33 29-5m-28 24 21 3m-24 13 17 9m-27 6 16 14"/></svg>
+  <div class="segment-text"><small></small><p></p><div class="step-nav"><button class="glass circle" aria-label="Предыдущая часть программы" data-part="-1">[icon:prev]</button><button class="glass circle" aria-label="Следующая часть программы" data-part="1">[icon:next]</button><span class="source"></span></div></div>
+ </div>
+</section>
+<section class="section paper" id="faq"><div><p class="eyebrow">Если ты впервые</p><h2>Можно просто прийти</h2><p>Вход свободный. Приходи один или с друзьями.</p><button class="glass cta" data-open="come">Хочу прийти [icon:up]</button></div><div class="questions">{{faq}}</div></section>
+<section class="section" id="place">
+ <div><p class="eyebrow">Как добраться</p><h2>{{city}},<br>{{street}}</h2><p class="station">[icon:pin] Метро «{{metro}}»</p><p>{{arrival}}</p></div>
+ <div class="route"><a class="glass cta" target="_blank" rel="noopener noreferrer" href="{{route}}">Построить маршрут [icon:up]</a>
+ <a class="external" target="_blank" rel="noopener noreferrer" href="{{telegram}}">Молодёжный канал [icon:tg]</a></div>
+</section>
+<section class="outro"><p class="signature">[icon:star]</p><h2>До встречи на МВБ</h2><button class="glass share" data-open="invite">[icon:share] Позвать друга</button></section>
+<section id="album" class="album" aria-label="Фотографии из архива"><div><h2>Жизнь МВБ</h2><a target="_blank" rel="noopener noreferrer" href="{{albumUrl}}">Из архива · {{albumDate}} [icon:up]</a></div>
+ <div class="strip"><button data-archive="0" aria-label="Увеличить фото участников"><img loading="lazy" src="assets/community.jpg" alt="Участники МВБ"></button><button data-archive="1" aria-label="Увеличить фото музыканта"><img loading="lazy" src="assets/guitar.jpg" alt="Музыкант"></button><button data-archive="2" aria-label="Увеличить фото зала"><img loading="lazy" src="assets/gathering.jpg" alt="Выступление на МВБ"></button></div>
+</section>
+</main>
+<footer>
+ <div class="footer-head"><a class="church" target="_blank" rel="noopener noreferrer" href="https://mcoc.ru/"><img src="assets/mcoc.svg" alt="Московская церковь Христа" width="119" height="32"></a>
+ <nav class="church-links" aria-label="Московская церковь Христа">
+  <a href="https://mcoc.ru/about" target="_blank" rel="noopener noreferrer">О нас</a>
+  <a href="https://mcoc.ru/places" target="_blank" rel="noopener noreferrer">Места собраний</a>
+  <a href="https://mcoc.ru/event" target="_blank" rel="noopener noreferrer">События</a>
+  <a href="https://mcoc.ru/blog" target="_blank" rel="noopener noreferrer">Блог</a>
+  <a href="https://mcoc.ru/donation" target="_blank" rel="noopener noreferrer">Пожертвования</a>
+ </nav>
+ <nav class="socials" aria-label="Каналы церкви">
+  <a href="https://t.me/mcoc_online" target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a href="https://vk.com/mcoc_online" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+  <a href="https://www.youtube.com/@mcoc_online" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <a href="https://rutube.ru/channel/41063450/" target="_blank" rel="noopener noreferrer">Rutube</a>
+ </nav></div>
+ <div class="legal"><p>Религиозная организация евангельских христиан «Московская церковь Христа»<br>ОГРН 1027700504556 · ИНН 7726081027</p><a href="mailto:contact@mcoc.ru">contact@mcoc.ru</a><button data-open="info-panel">О демоверсии [icon:info]</button></div>
+</footer>
+<button class="glass cta float" data-open="come" hidden>Хочу прийти [icon:up]</button>
+<dialog aria-labelledby="dialog-title">
+ <div class="panel">
+ <button class="close" aria-label="Закрыть">[icon:cross]</button>
+ <h2 id="dialog-title"></h2>
+ <div id="menu-panel" hidden><nav class="menu" aria-label="Молодёжное богослужение"></nav>
+   <h3>Московская церковь Христа</h3><div class="directory"></div></div>
+ <div id="come" hidden>
+  <p>{{theme}} {{accent}} · {{speaker}}</p>
+  <p class="row">[icon:date] {{dateLabel}} · {{time}} МСК</p><p class="row">[icon:pin] {{city}}, {{street}}</p>
+  <p class="hint">Это пример встречи. Перед поездкой проверь актуальный анонс в Telegram.</p>
+  <a class="option" href="{{telegram}}" target="_blank" rel="noopener noreferrer">[icon:tg]Анонсы в Telegram [icon:up]</a>
+  <a class="option" href="{{route}}" target="_blank" rel="noopener noreferrer">[icon:pin]Построить маршрут [icon:up]</a>
+  <a class="option calendar" download="МВБ — пример.ics">[icon:date]В календарь <small>Пример .ics</small></a>
+  <button class="option" data-open="invite">[icon:share]Позвать друга</button>
+ </div>
+ <div id="invite" hidden>
+  <p>Можешь скопировать приглашение и отправить его другу.</p>
+  <textarea aria-label="Текст приглашения" rows="5" readonly>Пойдём вместе на молодёжное богослужение Московской церкви Христа? Вход свободный. Вот здесь будет анонс ближайшей встречи {{telegram}}</textarea>
+  <button class="option copy">[icon:copy]Скопировать текст</button>
+  <p role="status" class="copy-status"></p>
+ </div>
+ <div id="info-panel" hidden>
+  <label class="material"><input type="checkbox" checked> Жидкое стекло</label>
+  <p>Тема, дата и спикер взяты из примера для согласования. Обложка и кадры «Молитва» и «Общение» созданы с помощью ИИ. Портрет спикера и снимки из архива — из материалов проекта.</p>
+  <a class="option" href="{{telegram}}" target="_blank" rel="noopener noreferrer">[icon:tg]Актуальные анонсы [icon:up]</a>
+ </div>
+ <div id="archive" hidden><img alt=""><div class="step-nav"><button class="glass circle" data-full="-1" aria-label="Предыдущее архивное фото">[icon:prev]</button><button class="glass circle" data-full="1" aria-label="Следующее архивное фото">[icon:next]</button></div></div>
+ </div>
+</dialog>
+<script id="event" type="application/json">{{config}}</script>
+<script src="presence-glass.js"></script><script src="presence.js"></script>
+</body>
+</html>

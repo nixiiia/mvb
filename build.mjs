@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const event = JSON.parse(await readFile(resolve(root, 'content.json'), 'utf8'));
-const template = await readFile(resolve(root, 'src/page.html'), 'utf8');
+const template = await readFile(resolve(root, event.demo ? 'src/presence.html' : 'src/page.html'), 'utf8');
 const glassScript = await readFile(resolve(root,'glass.js'),'utf8');
 function requireText(value, key) {
   if (typeof value !== 'string' || !value.trim()) throw new Error('Заполните поле ' + key);
@@ -78,7 +78,24 @@ Object.assign(vars, {
   faq:event.faq.map(([title,desc],i)=>accordion(title,desc,'answer-'+i,'faq',i===0)).join('\n'),
   photos:event.photos.map((p,i)=>'<figure class="photo'+(p.height>p.width?' portrait':'')+'"><a href="'+asset(p.src)+'" class="photo-link" data-photo="'+i+'" aria-label="Увеличить фото: '+escape(p.caption)+'"><img src="'+asset(p.src)+'" width="'+Number(p.width)+'" height="'+Number(p.height)+'" loading="lazy" decoding="async" alt="'+escape(p.alt)+'"><span class="zoom" aria-hidden="true">'+icon('expand')+'</span></a><figcaption>'+escape(p.caption)+'</figcaption></figure>').join('\n')
 });
-const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
+let page = template;
+if (event.demo) {
+  requireText(event.speakerGenitive, 'speakerGenitive');
+  const {program, photos, theme, accent, datetime, city, street, telegram, speaker} = event;
+  const symbol = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+  page = template.replace(/\[icon:([a-z-]+)\]/g, (_, id) => symbol(id));
+  Object.assign(vars, {
+    firstLine: escape(theme.replace(/\s*—$/, '')),
+    dayName: vars.weekday[0].toUpperCase()+vars.weekday.slice(1),
+    speakerGenitive: escape(event.speakerGenitive),
+    shortStreet: escape(street.replace(/^проспект /, 'пр-т ')),
+    metro: escape(event.metro ?? ''),
+    steps: program.map(([, title], i) => '<button data-step="'+i+'" aria-pressed="'+(i===0)+'"><span>0'+(i+1)+'</span>'+escape(title)+symbol('up')+'</button>').join(''),
+    faq: event.faq.map(([title, body]) => '<details><summary>'+escape(title)+symbol('plus')+'</summary><p>'+escape(body)+'</p></details>').join(''),
+    config: JSON.stringify({program, photos, theme: theme+' '+accent, datetime, city, street, telegram, speaker}).replaceAll('<','\\u003c')
+  });
+}
+const html=page.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
   if (!(key in vars)) throw new Error('Неизвестное поле в шаблоне: '+key);
   return vars[key];
 });
